@@ -2,7 +2,7 @@
 
 **Systems, Automations and Design.** I design and run the whole digital stack for a UK outdoor wellness manufacturer, working remotely from South Africa: CRM, automation, integrations, email, web pages, proposals and AI agents.
 
-<img src="work_history.svg" alt="511 commits across 16 repositories, July to November 2026" width="100%">
+<img src="work_history.svg" alt="My GitHub contributions per month since July 2026, updated nightly" width="100%">
 
 ## What I build
 

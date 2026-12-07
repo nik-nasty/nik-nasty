@@ -1,0 +1,33 @@
+# Redraws work_history.svg every night from my GitHub contribution record.
+name: Update work history chart
+
+on:
+  schedule:
+    - cron: "17 1 * * *"   # 03:17 South Africa time, every day
+  workflow_dispatch:         # lets me run it by hand from the Actions tab
+  push:
+    paths:
+      - scripts/build_work_history.py
+      - .github/workflows/update-work-history.yml
+
+permissions:
+  contents: write
+
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Redraw the chart
+        env:
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN_NIK_NASTY }}
+        run: python scripts/build_work_history.py
+      - name: Save it if anything changed
+        run: |
+          git config user.name "nik-nasty"
+          git config user.email "njfeldmann44@gmail.com"
+          git add work_history.svg
+          git diff --cached --quiet || (git commit -m "Update work history chart" && git push)

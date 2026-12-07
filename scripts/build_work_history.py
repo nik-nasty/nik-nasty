@@ -14,7 +14,7 @@ import sys
 import urllib.request
 
 LOGIN = "nik-nasty"
-START = dt.date(2026, 7, 1)          # when I started on GitHub
+START = dt.date(2026, 10, 1)         # when I started working from my own account
 OUT = "work_history.svg"
 STATIC_TILE = ("200+", "HTML pages built")
 

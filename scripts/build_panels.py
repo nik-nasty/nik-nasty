@@ -231,7 +231,7 @@ def contributions(s, days, today, phone):
             b += f'<rect x="{x}" y="{y}" width="21" height="19" rx="5" {fill}/>'
             if d.day == 1:
                 b += T(x, hy + 26, MONTHS[d.month - 1], 13, 300, SOFT)
-    note = f"From my GitHub record, client work counted but never named. Updated {today:%d %b %Y}."
+    note = f"From my GitHub record, client work included as counts. Updated {today:%d %b %Y}."
     b += para(P, 840, note, 15, 300, SOFT, 364, 21) if phone else T(M, 496, note, 14, 300, SOFT)
     save("contributions", 876 if phone else 514, "My GitHub contributions per month", ORANGE, b, phone=phone)
 

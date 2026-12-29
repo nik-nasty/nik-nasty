@@ -16,6 +16,7 @@
 
 **Custom MCP server and AI agents**
 - My own MCP server for GoHighLevel on Cloudflare Workers (TypeScript), giving AI full read and write access to the CRM
+- **[Open-source GoHighLevel MCP server](https://github.com/nik-nasty/gohighlevel-mcp).** A public, generic version of my own server, so any GHL agency can plug AI into their CRM
 - Install tracker and order book sync agents
 - Daily tally report combining every agent's results
 - Pre-call appointment brief, conversation AI configuration, media archive tagging agent (Python)
@@ -40,7 +41,6 @@
 
 ## Coming to this profile
 
-- 🔌 **Open-source GoHighLevel MCP server.** A public, generic version of my own server, so any GHL agency can plug AI into their CRM
 - ⚙️ **Order to install engine on Cloudflare Workers.** Webhooks in, a queue, stage tracking, customer and team updates, and a dashboard with true numbers every morning
 - 🖼️ **In-browser AI product image studio.** Background removal and brand templates running entirely in the browser, no server needed
 

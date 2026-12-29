@@ -1,33 +1,39 @@
-# Redraws work_history.svg every night from my GitHub contribution record.
-name: Update work history chart
+# Redraws the four glass panels on my profile every 3 hours from live GitHub data.
+name: Refresh profile panels
 
 on:
   schedule:
-    - cron: "17 1 * * *"   # 03:17 South Africa time, every day
-  workflow_dispatch:         # lets me run it by hand from the Actions tab
+    - cron: "23 */3 * * *"   # every 3 hours; GitHub often starts these late
+  workflow_dispatch:           # lets me run it by hand from the Actions tab
   push:
+    branches: [main]
     paths:
-      - scripts/build_work_history.py
+      - "scripts/**"
       - .github/workflows/update-work-history.yml
 
 permissions:
   contents: write
+
+concurrency: refresh-panels
 
 jobs:
   redraw:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0       # full history, so old automatic refreshes can be taken out of my totals
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Redraw the chart
+      - run: pip install --quiet fonttools==4.60.1 brotli==1.1.0
+      - name: Redraw the panels
         env:
           STATS_TOKEN: ${{ secrets.STATS_TOKEN_NIK_NASTY }}
-        run: python scripts/build_work_history.py
-      - name: Save it if anything changed
+        run: python scripts/build_panels.py
+      - name: Save them under the robot account, only if something changed
         run: |
-          git config user.name "nik-nasty"
-          git config user.email "njfeldmann44@gmail.com"
-          git add work_history.svg
-          git diff --cached --quiet || (git commit -m "Update work history chart" && git push)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add panels data
+          git diff --cached --quiet || (git commit -m "Refresh profile panels" && git pull --rebase --quiet && git push)

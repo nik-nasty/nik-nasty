@@ -1,12 +1,12 @@
 # Promises kept: an AI agent that checks we did what we said
 
-| | |
-|---|---|
-| **Who** | The sales team at a UK outdoor wellness manufacturer. I designed and built it. |
-| **What** | An agent that lists what we promised on each sales call, then checks whether we did it. |
-| **When** | Started August 2026. Current version December 2026. |
-| **How** | AI finds each promise and must quote the words that prove it. The agent then looks for a message or call that kept it. |
-| **Why** | "I'll send you those photos" is easy to say on a call and easy to forget. Customers notice. |
+<table>
+<tr><td><b>Who</b></td><td>The sales team at a UK outdoor wellness manufacturer. I designed and built it.</td></tr>
+<tr><td><b>What</b></td><td>An agent that lists what we promised on each sales call, then checks whether we did it.</td></tr>
+<tr><td><b>When</b></td><td>Started August 2026. Current version December 2026.</td></tr>
+<tr><td><b>How</b></td><td>AI finds each promise and must quote the words that prove it. The agent then looks for a message or call that kept it.</td></tr>
+<tr><td><b>Why</b></td><td>"I'll send you those photos" is easy to say on a call and easy to forget. Customers notice.</td></tr>
+</table>
 
 ## The problem
 

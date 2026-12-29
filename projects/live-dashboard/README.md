@@ -1,12 +1,12 @@
 # Live dashboard built from chat messages
 
-| | |
-|---|---|
-| **Who** | A UK outdoor wellness manufacturer that builds to order. I was the only systems person, working remotely from South Africa. |
-| **What** | A daily dashboard and a build calendar that show where every sale and every build stands. |
-| **When** | October to December 2026 |
-| **How** | AI agents read the conversations the team was already having, compare them with the CRM and the order spreadsheets, then update the calendar and dashboard. |
-| **Why** | The team did not update records, so any normal dashboard would have shown the wrong numbers. |
+<table>
+<tr><td><b>Who</b></td><td>A UK outdoor wellness manufacturer that builds to order. I was the only systems person, working remotely from South Africa.</td></tr>
+<tr><td><b>What</b></td><td>A daily dashboard and a build calendar that show where every sale and every build stands.</td></tr>
+<tr><td><b>When</b></td><td>October to December 2026</td></tr>
+<tr><td><b>How</b></td><td>AI agents read the conversations the team was already having, compare them with the CRM and the order spreadsheets, then update the calendar and dashboard.</td></tr>
+<tr><td><b>Why</b></td><td>The team did not update records, so any normal dashboard would have shown the wrong numbers.</td></tr>
+</table>
 
 ## The problem
 

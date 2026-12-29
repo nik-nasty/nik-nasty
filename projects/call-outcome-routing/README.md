@@ -1,12 +1,12 @@
 # Sales calls sorted by AI, with a different follow-up for each outcome
 
-| | |
-|---|---|
-| **Who** | The sales team at a UK outdoor wellness manufacturer. I designed and built it. |
-| **What** | A system that reads every sales call, decides how it ended, writes it up in the CRM and starts the right follow-up. |
-| **When** | July 2026 onwards. Moved to my own server in October 2026. |
-| **How** | The call transcript goes to an AI with written rules and a fixed list of outcomes. The outcome decides which workflow runs. |
-| **Why** | Calls were not being written up, so promises were forgotten and leads went cold. |
+<table>
+<tr><td><b>Who</b></td><td>The sales team at a UK outdoor wellness manufacturer. I designed and built it.</td></tr>
+<tr><td><b>What</b></td><td>A system that reads every sales call, decides how it ended, writes it up in the CRM and starts the right follow-up.</td></tr>
+<tr><td><b>When</b></td><td>July 2026 onwards. Moved to my own server in October 2026.</td></tr>
+<tr><td><b>How</b></td><td>The call transcript goes to an AI with written rules and a fixed list of outcomes. The outcome decides which workflow runs.</td></tr>
+<tr><td><b>Why</b></td><td>Calls were not being written up, so promises were forgotten and leads went cold.</td></tr>
+</table>
 
 ## The problem
 

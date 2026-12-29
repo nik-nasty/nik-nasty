@@ -24,7 +24,7 @@
 
 ## Three builds, explained
 
-- **[Live dashboard built from chat messages](projects/live-dashboard).** The team did not update records, so AI agents read their conversations and keep the build calendar and dashboard right
+- **[Live dashboard built from chat messages](projects/live-dashboard).** The team did not update records, so AI agents read their conversations to help keep the build calendar and dashboard right
 - **[Sales calls sorted by AI](projects/call-outcome-routing).** Every call is read, given one of a fixed set of outcomes, and followed up differently for each
 - **[Promises kept](projects/promises-kept).** An agent that finds what was promised on a call, proves it with a quote, then checks it was done
 

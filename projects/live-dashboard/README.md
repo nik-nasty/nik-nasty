@@ -4,7 +4,7 @@
 <tr><td><b>Who</b></td><td>A UK outdoor wellness manufacturer that builds to order. I was the only systems person, working remotely from South Africa.</td></tr>
 <tr><td><b>What</b></td><td>A daily dashboard and a build calendar that show where every sale and every build stands.</td></tr>
 <tr><td><b>When</b></td><td>October to December 2026</td></tr>
-<tr><td><b>How</b></td><td>AI agents read the conversations the team was already having, compare them with the CRM and the order spreadsheets, then update the calendar and dashboard.</td></tr>
+<tr><td><b>How</b></td><td>AI agents read the conversations the team was already having and compare them with the CRM. Sync jobs bring in the order spreadsheets. The calendar and dashboard show the result.</td></tr>
 <tr><td><b>Why</b></td><td>The team did not update records, so any normal dashboard would have shown the wrong numbers.</td></tr>
 </table>
 
@@ -18,17 +18,18 @@ Asking people to fill in more records had not worked. So I left their habits alo
 
 ```mermaid
 flowchart TD
-    A["WhatsApp build chat"] --> B["Build chat agent"]
+    A["WhatsApp build chat"] --> B["Build chat agent<br/>suggests changes"]
     C["CRM conversations"] --> D["Conversation agent"]
     E["Order book and build queue<br/>spreadsheets"] --> F["Sync jobs"]
-    B --> G["Cross-check:<br/>sale, deposit, dates"]
+    B --> P["I approve or reject"]
+    P --> G["Cross-check:<br/>sale, deposit, dates"]
     D --> G
     F --> G
     G --> H["Build calendar"]
     G --> I["Daily dashboard"]
 ```
 
-1. **The build chat agent** reads the WhatsApp group where the workshop talks about builds.
+1. **The build chat agent** reads the WhatsApp group where the workshop says what is built, delivered and installed. Each weekday it matches messages to customers and suggests CRM updates, quoting the message, sender and date behind each one. If it is not sure who a message is about, it lists it as unmatched.
 2. **The conversation agent** reads customer messages in the CRM and pulls out install dates and windows.
 3. **The sync jobs** read the order book and the build queue, and match each row to a customer by order number, email, phone or name.
 4. **The cross-check** compares the sources: has it sold, has the deposit been paid, and which date is right?
@@ -46,6 +47,7 @@ Estimates are a different colour from firm dates, so nobody mistakes a guess for
 
 ## Decisions I made
 
+- **Nothing from the build chat changes without a person's yes.** That agent can only read and suggest. It never posts in the chat and never edits the CRM. I approve each change first.
 - **Safe to run again.** Each calendar event gets its ID from the order and the type of date. Running the sync twice updates the same event and never adds a copy. This is called an idempotent sync.
 - **It only touches its own events.** Every event it makes carries a hidden label, so anything a person typed in by hand is left alone.
 - **Private details stay private.** The shared calendar shows the town and the first half of the postcode. It never shows phone numbers, emails or full addresses.

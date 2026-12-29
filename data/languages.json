@@ -1,10 +1,10 @@
 {
- "repos": 4,
+ "repos": 7,
  "languages": {
-  "HTML": 9990,
-  "CSS": 9463,
-  "JavaScript": 7644,
-  "TypeScript": 6316,
-  "Python": 1301
+  "TypeScript": 12275,
+  "HTML": 10343,
+  "CSS": 9620,
+  "JavaScript": 8263,
+  "Python": 2153
  }
 }

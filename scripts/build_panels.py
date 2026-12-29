@@ -244,6 +244,7 @@ def own_refreshes():
 
 
 def main():
+    os.makedirs("panels", exist_ok=True)
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=2))).date()
     if "--sample" in sys.argv:
         import json

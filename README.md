@@ -2,7 +2,25 @@
 
 **Systems, Automations and Design.** I design and run the whole digital stack for a UK outdoor wellness manufacturer, working remotely from South Africa: CRM, automation, integrations, email, web pages, proposals and AI agents.
 
-<img src="work_history.svg" alt="My GitHub contributions per month since July 2026, updated nightly" width="100%">
+<picture>
+  <source media="(max-width: 767px)" srcset="panels/system_map_phone.svg">
+  <img src="panels/system_map.svg" alt="The sales system I built, step by step: lead comes in, first WhatsApp, call booked, AI reads the call, estimate sent, deposit paid, install tracked. Automatic chasers pause while a customer is chatting to us." width="100%">
+</picture>
+
+<picture>
+  <source media="(max-width: 767px)" srcset="panels/before_after_phone.svg">
+  <img src="panels/before_after.svg" alt="Before and after. Call notes: 59 of 59 calls written up correctly on day one. Duplicate deals: 104 removed, every deletion logged. Email delivery: 3 of 3 security checks passing." width="100%">
+</picture>
+
+<picture>
+  <source media="(max-width: 767px)" srcset="panels/languages_phone.svg">
+  <img src="panels/languages.svg" alt="My lines of code by language, counted from my repositories and refreshed through the day" width="100%">
+</picture>
+
+<picture>
+  <source media="(max-width: 767px)" srcset="panels/contributions_phone.svg">
+  <img src="panels/contributions.svg" alt="My GitHub contributions per month and per day since October 2026, refreshed through the day" width="100%">
+</picture>
 
 ## What I build
 

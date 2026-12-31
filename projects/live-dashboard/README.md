@@ -1,12 +1,9 @@
 # Live dashboard built from chat messages
 
-<table>
-<tr><td><b>Who</b></td><td>A UK outdoor wellness manufacturer that builds to order. I was the only systems person, working remotely from South Africa.</td></tr>
-<tr><td><b>What</b></td><td>A daily dashboard and a build calendar that show where every sale and every build stands.</td></tr>
-<tr><td><b>When</b></td><td>October to December 2026</td></tr>
-<tr><td><b>How</b></td><td>AI agents read the conversations the team was already having and compare them with the CRM. Sync jobs bring in the order spreadsheets. The calendar and dashboard show the result.</td></tr>
-<tr><td><b>Why</b></td><td>The team did not update records, so any normal dashboard would have shown the wrong numbers.</td></tr>
-</table>
+<picture>
+  <source media="(max-width: 767px)" srcset="panels/banner_phone.svg">
+  <img src="panels/banner.svg" alt="Who: a UK outdoor wellness manufacturer that builds to order. I was the only systems person, working from South Africa. What: a daily dashboard and a build calendar that show where every sale and every build stands. When: October to December 2026. How: AI agents read the chats the team already has. Sync jobs bring in the order spreadsheets. Why: the team did not update records, so any normal dashboard would have shown the wrong numbers." width="100%">
+</picture>
 
 ## The problem
 
@@ -16,18 +13,10 @@ Asking people to fill in more records had not worked. So I left their habits alo
 
 ## How it works
 
-```mermaid
-flowchart TD
-    A["WhatsApp build chat"] --> B["Build chat agent<br/>suggests changes"]
-    C["CRM conversations"] --> D["Conversation agent"]
-    E["Order book and build queue<br/>spreadsheets"] --> F["Sync jobs"]
-    B --> P["I approve or reject"]
-    P --> G["Cross-check:<br/>sale, deposit, dates"]
-    D --> G
-    F --> G
-    G --> H["Build calendar"]
-    G --> I["Daily dashboard"]
-```
+<picture>
+  <source media="(max-width: 767px)" srcset="panels/flow_phone.svg">
+  <img src="panels/flow.svg" alt="How it works. The build chat agent reads the WhatsApp build chat and suggests changes, which I approve or reject. The conversation agent reads CRM conversations. Sync jobs read the order spreadsheets. All three go into a cross-check, which feeds the build calendar and the daily dashboard." width="100%">
+</picture>
 
 1. **The build chat agent** reads the WhatsApp group where the workshop says what is built, delivered and installed. Each weekday it matches messages to customers and suggests CRM updates, quoting the message, sender and date behind each one. If it is not sure who a message is about, it lists it as unmatched.
 2. **The conversation agent** reads customer messages in the CRM and pulls out install dates and windows.
@@ -54,6 +43,11 @@ Estimates are a different colour from firm dates, so nobody mistakes a guess for
 - **Bad dates are flagged.** A build date earlier than the order date is reported as a likely typo and kept off the calendar.
 
 ## What changed
+
+<picture>
+  <source media="(max-width: 767px)" srcset="panels/result_phone.svg">
+  <img src="panels/result.svg" alt="The order book total became 12 times higher, because every deal now carries its full value and not only the deposit." width="100%">
+</picture>
 
 - The order book total on the dashboard became about 12 times higher, because deals now carried their full value and not only the deposit.
 - The founder could check progress without asking anyone.

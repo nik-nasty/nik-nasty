@@ -1,12 +1,9 @@
 # Sales calls sorted by AI, with a different follow-up for each outcome
 
-<table>
-<tr><td><b>Who</b></td><td>The sales team at a UK outdoor wellness manufacturer. I designed and built it.</td></tr>
-<tr><td><b>What</b></td><td>A system that reads every sales call, decides how it ended, writes it up in the CRM and starts the right follow-up.</td></tr>
-<tr><td><b>When</b></td><td>July 2026 onwards. Moved to my own server in October 2026.</td></tr>
-<tr><td><b>How</b></td><td>The call transcript goes to an AI with written rules and a fixed list of outcomes. The outcome decides which workflow runs.</td></tr>
-<tr><td><b>Why</b></td><td>Calls were not being written up, so promises were forgotten and leads went cold.</td></tr>
-</table>
+<picture>
+  <source media="(max-width: 767px)" srcset="panels/banner_phone.svg">
+  <img src="panels/banner.svg" alt="Who: the sales team at a UK outdoor wellness manufacturer. I designed and built it. What: it reads every sales call, decides how it ended and writes it up in the CRM. When: July to December 2026, on my own server from October. How: AI gets written rules and a fixed list of outcomes to choose from. Why: calls were not written up, so promises were forgotten and leads went cold." width="100%">
+</picture>
 
 ## The problem
 
@@ -14,21 +11,10 @@ After each call, someone was meant to note what was said, what was promised and 
 
 ## How it works
 
-```mermaid
-flowchart TD
-    A["Call ends and is transcribed"] --> B{"Voicemail or<br/>real conversation?"}
-    B -- "Voicemail" --> C["Task to call back"]
-    B -- "Conversation" --> D["AI applies the written rules"]
-    D --> E["Summary, tag and task<br/>written to the CRM"]
-    E --> F["Confirmed"]
-    E --> G["Thinking"]
-    E --> H["No"]
-    E --> I["Unclear"]
-    F --> J["Thank you and next step"]
-    G --> K["Check in after 2 days"]
-    H --> L["Offer something else,<br/>then long-term follow-up"]
-    I --> M["Alert a person"]
-```
+<picture>
+  <source media="(max-width: 767px)" srcset="panels/flow_phone.svg">
+  <img src="panels/flow.svg" alt="How it works. A call ends and is transcribed. AI applies the written rules, and voicemails skip the AI and go back on the call list. Confirmed gets a thank you, then the deposit link. Thinking gets two days, then a friendly WhatsApp. No gets something else offered, then emails at 8 and 12 weeks. Unclear goes to a person, so nobody has to guess." width="100%">
+</picture>
 
 ## The rules
 
@@ -62,13 +48,18 @@ Automatic messages stopped whenever a customer was already chatting to the team.
 
 ## What changed
 
+<picture>
+  <source media="(max-width: 767px)" srcset="panels/result_phone.svg">
+  <img src="panels/result.svg" alt="On day one the new server wrote up 59 of 59 calls correctly. Before, it was heading for $60 a day in extra Zapier charges. After I rebuilt it, it ran on the free plan of my own server." width="100%">
+</picture>
+
 - On its first day on the new server it wrote up 59 of 59 calls correctly.
 - Every write-up has the same layout: outcome, product, objections, next contact, what we promised and what the customer will do.
 - If a write-up fails, it tries again and then alerts me.
 
 ## What is live
 
-The follow-up workflows were built for one ad campaign and were retired when that campaign was replaced. The call reading carried on and moved to the new server.
+The follow-up workflows were built for one ad campaign and were retired when that campaign was replaced. The call reading moved to the new server and ran there until late December 2026, when the team switched to another tool for call notes. The server still picks out the promises made on each call and turns them into tasks.
 
 ## Built with
 

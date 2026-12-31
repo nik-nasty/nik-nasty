@@ -1,12 +1,9 @@
 # Promises kept: an AI agent that checks we did what we said
 
-<table>
-<tr><td><b>Who</b></td><td>The sales team at a UK outdoor wellness manufacturer. I designed and built it.</td></tr>
-<tr><td><b>What</b></td><td>An agent that lists what we promised on each sales call, then checks whether we did it.</td></tr>
-<tr><td><b>When</b></td><td>Started August 2026. Current version December 2026.</td></tr>
-<tr><td><b>How</b></td><td>AI finds each promise and must quote the words that prove it. The agent then looks for a message or call that kept it.</td></tr>
-<tr><td><b>Why</b></td><td>"I'll send you those photos" is easy to say on a call and easy to forget. Customers notice.</td></tr>
-</table>
+<picture>
+  <source media="(max-width: 767px)" srcset="panels/banner_phone.svg">
+  <img src="panels/banner.svg" alt="Who: the sales team at a UK outdoor wellness manufacturer. I designed and built it. What: an agent that lists what we promised on each call, then checks whether we did it. When: started August 2026, this version December 2026. How: AI must quote the words that prove each promise, then it looks for the message or call that kept it. Why: a small promise is easy to make on a call, and easy to forget." width="100%">
+</picture>
 
 ## The problem
 
@@ -14,20 +11,19 @@ Sales calls are full of small promises: a brochure, some photos, a price, a call
 
 ## How it works
 
-```mermaid
-flowchart TD
-    A["Call transcript"] --> B["AI lists each promise<br/>with the exact quote"]
-    B --> C{"Is the quote really<br/>in the transcript?"}
-    C -- "No" --> D["Thrown away"]
-    C -- "Yes" --> E["Look at what a person<br/>sent or did afterwards"]
-    E --> F{"Was it kept?"}
-    F -- "Yes" --> G["Marked done,<br/>with how and when"]
-    F -- "Not seen after a<br/>full working day" --> H["Reported"]
-```
+<picture>
+  <source media="(max-width: 767px)" srcset="panels/flow_phone.svg">
+  <img src="panels/flow.svg" alt="How it works. Read the call, list each promise with the exact words as proof, check the quote is really in the transcript, then look for what a person sent or did afterwards. A promise ends up thrown away if there is no proof, kept, or reported as not seen after a full working day." width="100%">
+</picture>
 
 ## How it avoids false alarms
 
 AI can invent things, so I do not take its word for it.
+
+<picture>
+  <source media="(max-width: 767px)" srcset="panels/result_phone.svg">
+  <img src="panels/result.svg" alt="Four checks against false alarms: the quote must match, a person must do it, a file means a file, and a call means a call." width="100%">
+</picture>
 
 - **Every promise needs proof.** The AI must copy the words from the call. The code checks that quote against the transcript and drops the promise if it does not match.
 - **Automatic messages do not count.** Only something a person sent can keep a promise.

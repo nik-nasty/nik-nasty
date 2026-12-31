@@ -5,7 +5,7 @@ Same style and lettering as the profile panels (scripts/build_panels.py). Run by
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from build_panels import (T, para, head, head_phone, width, wrap, tile, panel, defs, BLUE, PINK, GREEN, SOFT, BODY, W, M, P)
+from build_panels import (T, para, head, head_phone, width, wrap, tile, panel, defs, BLUE, PINK, GREEN, ORANGE, SOFT, BODY, W, M, P)
 
 REDUCE = "@media(prefers-reduced-motion:reduce){.d,.p,.g{animation:none!important}.d{display:none}}"
 
@@ -138,6 +138,174 @@ def ld_result(phone):
     b += f'<rect x="{x1}" y="{top}" width="{bw}" height="{hi}" rx="16" fill="url(#br)"/>' + T(x1 + bw / 2, top + 44, "12x", 36, 800, "#0E2A20", "middle")
     save(LD, "result", H, "The order book total became 12 times higher", GREEN, b, phone=phone)
 
+# ---------- shared by the other two pages ----------
+def lines(s, size, w):
+    return len(wrap(s, size, 300, w))
+
+def banner(folder, a, b_, five, widths, phone):
+    """Who, what, when, how and why. widths = the three tiles in the second row."""
+    A, _ = BLUE
+    if phone:
+        b, y = head_phone(a, b_, A), 134
+        for k, v in five:
+            h = 52 + lines(v, 16, 330) * 22
+            b += tile(P, y, 364, h) + T(P + 18, y + 32, k, 18, 700, A) + para(P + 18, y + 58, v, 16, 300, BODY, 330, 22)
+            y += h + 12
+        return save(folder, "banner", y + 10, "Who, what, when, how and why", BLUE, b, phone=True)
+    b, y = head(M, 84, a, b_, A), 118
+    for row, ws in ((five[:2], (384, 384)), (five[2:], widths)):
+        h, x = 56 + 22 * max(lines(v, 15.5, w - 34) for (_, v), w in zip(row, ws)), M
+        for (k, v), w in zip(row, ws):
+            b += tile(x, y, w, h) + T(x + 18, y + 34, k, 18, 700, A) + para(x + 18, y + 60, v, 15.5, 300, BODY, w - 34, 22)
+            x += w + 12
+        y += h + 12
+    save(folder, "banner", y + 14, "Who, what, when, how and why", BLUE, b)
+
+def edge(x, y, w, h, colour, r=18):
+    """A glass tile outlined in its own colour."""
+    return solid(x, y, w, h, r) + f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{colour}" fill-opacity=".10" stroke="{colour}" stroke-width="2"/>'
+
+# ---------- call outcomes ----------
+CO = "call-outcome-routing"
+CO_FIVE = [("Who", "The sales team at a UK outdoor wellness manufacturer. I designed and built it."),
+           ("What", "It reads every sales call, decides how it ended and writes it up in the CRM."),
+           ("When", "July to December 2026. On my own server from October."),
+           ("How", "AI gets written rules and a fixed list of outcomes to choose from."),
+           ("Why", "Calls were not written up, so promises were forgotten and leads went cold.")]
+ENDS = [("Confirmed", GREEN[0], "They agreed to a real step, such as a design call or a deposit", "A thank you, then the deposit link"),
+        ("Thinking", ORANGE[0], "Still interested, but nothing is booked yet", "Two days to think, then a friendly WhatsApp"),
+        ("No", PINK[0], "Not interested, or bought somewhere else", "Offer something else, then emails at 8 and 12 weeks"),
+        ("Unclear", BLUE[0], "No next step was agreed, or the line dropped", "A person is told, so nobody has to guess")]
+
+def co_flow(phone):
+    A, B = PINK
+    s1, s2 = "Call ends and is transcribed", "AI applies the written rules"
+    v = "Voicemails skip the AI and go back on the call list"
+    if phone:
+        b = head_phone("Four endings,", "four follow-ups.", A)
+        d, css = dots(["M220 190V236", "M220 330V376"], 2.4, A)
+        b += d + solid(P, 134, 364, 58) + T(220, 170, s1, 18, 600, W, "middle")
+        b += solid(P, 236, 364, 96) + T(220, 272, s2, 19, 700, A, "middle")
+        for i, l in enumerate(wrap(v, 15, 300, 330)):
+            b += T(220, 297 + i * 20, l, 15, 300, BODY, "middle")
+        y = 376
+        for name, col, must, then in ENDS:
+            n1, n2 = lines(must, 16, 330), lines(then, 16, 330)
+            h = 44 + n1 * 22 + 34 + n2 * 22 + 8
+            b += edge(P, y, 364, h, col) + T(P + 18, y + 36, name, 21, 800, col) + para(P + 18, y + 62, must, 16, 300, BODY, 330, 22)
+            z = y + 62 + n1 * 22
+            b += T(P + 18, z + 6, "Then", 14, 600, SOFT) + para(P + 18, z + 30, then, 16, 300, W, 330, 22)
+            y += h + 14
+        return save(CO, "flow", y + 10, "Four outcomes and what happens after each one", PINK, b, css, True)
+    b = head(M, 84, "Four endings,", "four follow-ups.", A)
+    w, xs = 186, [M + i * 198 for i in range(4)]
+    paths = [f"M450 150V256H{x + w / 2:.0f}V330" for x in xs]
+    d, css = dots(paths, 8, A)
+    b += d + solid(270, 116, 360, 58) + T(450, 152, s1, 18, 600, W, "middle")
+    b += solid(M, 208, 780, 86) + T(450, 244, s2, 22, 800, A, "middle") + T(450, 272, v, 15.5, 300, BODY, "middle")
+    for (name, col, must, then), x in zip(ENDS, xs):
+        b += edge(x, 330, w, 258, col) + T(x + 16, 366, name, 20, 800, col) + para(x + 16, 392, must, 15, 300, BODY, w - 28, 21)
+        b += f'<path d="M{x+16} 482H{x+w-16}" stroke="{col}" stroke-width="2" stroke-linecap="round"/>'
+        b += T(x + 16, 508, "Then", 14, 600, SOFT) + para(x + 16, 531, then, 15, 300, W, w - 28, 21)
+    save(CO, "flow", 606, "Four outcomes and what happens after each one", PINK, b, css)
+
+CO_COST = [("Before", "$60 a day", "extra Zapier charges it was heading for"),
+           ("After", "Free plan", "on my own server, after I rebuilt it")]
+
+def co_result(phone):
+    A, B = GREEN
+    a, c = "On day one, the new server got", "59 of 59."
+    note = "59 calls came in on the first day, and all 59 were written up correctly."
+    X, Y, r = (220, 252, 88) if phone else (164, 232, 88)
+    b = head_phone(a, c, A) if phone else head(M, 84, a, c, A)
+    b += f'<circle cx="{X}" cy="{Y}" r="{r}" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="40"/><circle cx="{X}" cy="{Y}" r="{r}" fill="none" stroke="url(#br)" stroke-width="30"/>'
+    b += T(X, Y + 8, "59", 46, 800, W, "middle") + T(X, Y + 32, "out of 59", 15, 300, SOFT, "middle")
+    if phone:
+        b += para(P, 392, note, 16, 300, BODY, 364, 22)
+        y = 446
+        for t, n, s in CO_COST:
+            b += tile(P, y, 364, 122) + T(P + 18, y + 32, t, 14, 600, SOFT) + T(P + 18, y + 72, n, 34, 800, A) + para(P + 18, y + 100, s, 15, 300, BODY, 336, 20)
+            y += 136
+        H = y + 8
+    else:
+        b += tile(312, 122, 528, 66) + para(332, 150, note, 15.5, 300, BODY, 492, 22)
+        for (t, n, s), x in zip(CO_COST, (312, 582)):
+            b += tile(x, 204, 258, 150) + T(x + 20, 236, t, 14, 600, SOFT) + T(x + 20, 280, n, 36, 800, A) + para(x + 20, 310, s, 15.5, 300, BODY, 222, 22)
+        H = 372
+    save(CO, "result", H, "59 of 59 calls written up correctly on day one", GREEN, b, phone=phone)
+
+# ---------- promises kept ----------
+PK = "promises-kept"
+PK_FIVE = [("Who", "The sales team at a UK outdoor wellness manufacturer. I designed and built it."),
+           ("What", "An agent that lists what we promised on each call, then checks whether we did it."),
+           ("When", "Started August 2026. This version, December 2026."),
+           ("How", "AI must quote the words that prove each promise. Then it looks for the message or call that kept it."),
+           ("Why", "A small promise is easy to make on a call, and easy to forget.")]
+PK_STEPS = [("Read the call", "The transcript goes to the AI"),
+            ("List each promise", "With the exact words as proof"),
+            ("Check the quote", "Is it really in the transcript?"),
+            ("Look for the follow-up", "What did a person send or do after the call?")]
+PK_ENDS = [("Thrown away", PINK[0], "The quote was not in the transcript"),
+           ("Kept", GREEN[0], "Marked done, with how and when"),
+           ("Not seen", ORANGE[0], "Reported after a full working day")]
+
+def pk_flow(phone):
+    A, B = PINK
+    if phone:
+        b, y = head_phone("No proof,", "no promise.", A), 134
+        cards, ys = "", []
+        for i, (t, s) in enumerate(PK_STEPS):
+            h = 58 + lines(s, 16, 280) * 22
+            cards += solid(P, y, 364, h) + T(P + 34, y + h / 2 + 11, str(i + 1), 30, 800, A, "middle") + T(P + 66, y + 34, t, 19, 700) + para(P + 66, y + 60, s, 16, 300, BODY, 284, 22)
+            ys.append(y); y += h + 30
+        d, css = dots([f"M220 {ys[0]+40}V{y+20}"], 6, A)
+        for t, col, s in PK_ENDS:
+            cards += edge(P, y, 364, 78, col) + T(P + 18, y + 34, t, 19, 800, col) + T(P + 18, y + 59, s, 16, 300, BODY)
+            y += 90
+        return save(PK, "flow", y + 10, "How a promise is found, proved and checked", PINK, b + d + cards, css, True)
+    b = head(M, 84, "No proof,", "no promise.", A)
+    w, xs = 186, [M + i * 198 for i in range(4)]
+    m = [x + w / 2 for x in xs]
+    cards = ""
+    for i, ((t, s), x) in enumerate(zip(PK_STEPS, xs)):
+        cards += solid(x, 116, w, 156) + T(x + 16, 146, str(i + 1), 17, 800, A) + para(x + 16, 174, t, 17, 700, W, w - 24, 22)
+        n = len(wrap(t, 17, 700, w - 24))
+        cards += para(x + 16, 176 + n * 22, s, 15, 300, BODY, w - 28, 20)
+    d, css = dots([f"M{m[0]:.0f} 194H{m[2]:.0f}V318", f"M{m[2]:.0f} 194H{m[3]:.0f}V440"], 6, A)
+    ex = [("They hear", "\u201cI\u2019ll send you those photos this afternoon.\u201d"), ("It lists", "Send the photos"), ("It looks for", "A message from a person with photos attached")]
+    cards += tile(M, 318, 384, 212) + T(M + 20, 352, "A made-up example", 18, 700, A)
+    y = 384
+    for k, v in ex:
+        cards += T(M + 20, y, k, 14, 600, SOFT) + para(M + 122, y, v, 15.5, 300, W, 246, 21)
+        y += 21 * lines(v, 15.5, 246) + 15
+    boxes = [(xs[2], 318, 212, "The quote was not in the transcript, so it never reaches the list"), (xs[3], 318, 98, PK_ENDS[1][2]), (xs[3], 432, 98, PK_ENDS[2][2])]
+    for (t, col, _), (x, y, h, s) in zip(PK_ENDS, boxes):
+        cards += edge(x, y, w, h, col) + T(x + 16, y + 34, t, 19, 800, col) + para(x + 16, y + 59, s, 15, 300, BODY, w - 28, 20)
+    save(PK, "flow", 552, "How a promise is found, proved and checked", PINK, b + d + cards, css)
+
+PK_CHECKS = [("The quote must match", "No match in the transcript, no promise on the list."),
+             ("A person must do it", "Automatic messages do not count as keeping a promise."),
+             ("A file means a file", "Promised photos need an attachment or a real link."),
+             ("A call means a call", "It must be a later call that lasts at least a minute.")]
+
+def pk_result(phone):
+    A, B = GREEN
+    a, c = "Four checks against", "false alarms."
+    b = head_phone(a, c, A) if phone else head(M, 84, a, c, A)
+    y0 = 134 if phone else 118
+    y = y0
+    for i, (t, s) in enumerate(PK_CHECKS):
+        x, yy, w, h = (P, y0 + i * 120, 364, 108) if phone else (M + i % 2 * 396, y0 + i // 2 * 112, 384, 100)
+        cx, cy = x + 32, yy + h / 2
+        b += tile(x, yy, w, h) + f'<circle cx="{cx}" cy="{cy}" r="16" fill="url(#br)"/><path d="M{cx-7} {cy}l5 5.5l9.5-10.5" fill="none" stroke="#0E2A20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>'
+        b += T(x + 62, yy + 36, t, 18, 700) + para(x + 62, yy + 61, s, 15.5, 300, BODY, w - 78, 21)
+        y = yy + h
+    note = "It reports a promise as not seen, never as not done. Someone may have replied from their own phone."
+    b += para(P, y + 32, note, 15, 300, SOFT, 364, 21) if phone else para(M, y + 32, note, 15, 300, SOFT, 780, 21)
+    save(PK, "result", y + (104 if phone else 44), "Four checks against false alarms", GREEN, b, phone=phone)
+
 if __name__ == "__main__":
     for phone in (False, True):
         ld_banner(phone); ld_flow(phone); ld_result(phone)
+        banner(CO, "Sales calls,", "sorted by AI.", CO_FIVE, (230, 252, 274), phone); co_flow(phone); co_result(phone)
+        banner(PK, "Promises made,", "promises kept.", PK_FIVE, (200, 316, 240), phone); pk_flow(phone); pk_result(phone)
